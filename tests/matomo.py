@@ -73,15 +73,15 @@ class Browser:
         return self.open(link)
 
 
-def start(version, plugin, exclude=(".git", ".github", "tests")):
-    """Installs Matomo and the plugin, and returns the person who installed it, signed in to the API."""
+def start(version, plugin, names=(), exclude=(".git", ".github", "tests")):
+    """Installs Matomo and the plugin, with names that lead to this machine, and returns the person who installed it, signed in to the API."""
     folder = pathlib.Path(__file__).resolve().parent.parent
     docker("rm", "-f", "matomo", "matomo-db")
     docker("network", "create", "matomo")
     docker("run", "-d", "--name", "matomo-db", "--network", "matomo", "-e", "MARIADB_ROOT_PASSWORD=root", "-e", "MARIADB_DATABASE=matomo",
            "mariadb:11", "--max-allowed-packet=64M", check=True)
     docker("run", "-d", "--name", "matomo", "--network", "matomo", "-p", "8086:80", "--add-host", "host.docker.internal:host-gateway",
-           f"matomo:{version}", check=True)
+           *(part for name in names for part in ("--add-host", f"{name}:host-gateway")), f"matomo:{version}", check=True)
     for _ in range(90):
         ready = "ready for connections" in docker("exec", "matomo-db", "sh", "-c", "mariadb -uroot -proot -e 'select \"ready for connections\"' matomo")
         if ready and docker("exec", "matomo", "sh", "-c", "test -f console && test -f core/Version.php && echo yes") == "yes":
