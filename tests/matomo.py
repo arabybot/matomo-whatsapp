@@ -30,6 +30,12 @@ def check(what, good, seen=None):
         sys.exit(1)
 
 
+def words(page):
+    """What a person reads on the page."""
+    page = re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page))).strip()
+
+
 class Browser:
     def __init__(self):
         self.web = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -41,13 +47,13 @@ class Browser:
             with self.web.open(urllib.parse.urljoin(self.address or SITE + "/", address), body, timeout=120) as answer:
                 self.address, self.page = answer.geturl(), answer.read().decode()
         except urllib.error.HTTPError as e:
-            check(f"{address} opens", False, (e.code, re.sub(r"<[^>]+>|\s+", " ", e.read().decode())[:1500]))
+            check(f"{address} opens", False, (e.code, words(e.read().decode())[:1500]))
         return self.page
 
     def submit(self, **fields):
         """Sends the page's form, with its own values where none is given."""
         form = re.search(r"<form[^>]*>(.*?)</form>", self.page, re.S)
-        check("the installer shows a form", form, self.page[-1500:])
+        check("the installer shows a form", form, words(self.page)[-1500:])
         values = {}
         for tag in re.findall(r"<input[^>]*>", form[1]):
             found = dict(re.findall(r'([\w-]+)="([^"]*)"', tag))
@@ -63,7 +69,7 @@ class Browser:
         """Follows the installer's link to a step."""
         links = [html.unescape(a) for a in re.findall(r'href="([^"]+)"', self.page)]
         link = next((a for a in links if f"action={step}" in a), None)
-        check(f"the installer goes on to {step}", link, (self.address, re.sub(r"<[^>]+>|\s+", " ", self.page)[-1500:]))
+        check(f"the installer goes on to {step}", link, (self.address, words(self.page)[-2000:]))
         return self.open(link)
 
 
@@ -95,7 +101,7 @@ def start(version, plugin, exclude=(".git", ".github", "tests")):
         me.next("tablesCreation")
     me.next("setupSuperUser")
     me.submit(login=LOGIN, password=PASSWORD, password_bis=PASSWORD, email="sara@example.org")
-    me.submit(siteName="Shop", url="https://shop.example.org")
+    me.submit(siteName="Shop", url="https://shop.example.org", timezone="UTC", ecommerce="0")
     me.next("finished")
     me.submit()
 
