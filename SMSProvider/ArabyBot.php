@@ -48,17 +48,20 @@ class ArabyBot extends SMSProvider
             Piwik::translate('WhatsAppReports_StepPhone'),
         ];
 
-        return '<p dir="auto">' . Piwik::translate('WhatsAppReports_About') . '</p><ol dir="auto"><li>' . implode('</li><li>', $steps) . '</li></ol><p dir="auto">'
+        return '<p dir="auto">' . Piwik::translate('WhatsAppReports_About') . '</p><ul dir="auto"><li>' . implode('</li><li>', $steps) . '</li></ul><p dir="auto">'
             . Piwik::translate('WhatsAppReports_WhatIsSent') . '</p>';
     }
 
+    /**
+     * Matomo's form can only be saved when no field is empty.
+     */
     public function getCredentialFields()
     {
         return [
             ['type' => 'password', 'name' => 'apiKey', 'title' => 'WhatsAppReports_Key'],
+            ['type' => 'text', 'name' => 'from', 'title' => 'WhatsAppReports_From'],
             ['type' => 'text', 'name' => 'template', 'title' => 'WhatsAppReports_Template'],
             ['type' => 'text', 'name' => 'language', 'title' => 'WhatsAppReports_TemplateLanguage'],
-            ['type' => 'text', 'name' => 'from', 'title' => 'WhatsAppReports_From'],
         ];
     }
 
