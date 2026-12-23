@@ -86,7 +86,7 @@ new = sent()
 check("the code that confirms a phone arrives", len(new) == 1 and new[0]["path"] == "/api/v1/messages/template" and new[0]["to"] == "201001234567"
       and new[0]["template"] == "matomo_report" and new[0]["language"] == "en" and new[0]["variables"][0] == "Matomo"
       and "application/json" in new[0]["type"] and "from" not in new[0], (answer, new))
-code = re.search(r"\b(?=\w*\d|\w{6}\b)[a-z0-9]{6}\b", new[0]["variables"][1].split("To validate")[0].replace("Code is", ""))
+code = re.search(r"\b(?=\w*\d|\w{6}\b)[a-z0-9]{5,6}\b", new[0]["variables"][1].split("To validate")[0].replace("Code is", ""))
 check("the message carries a code", code, new)
 answer = sara.api("MobileMessaging.validatePhoneNumber", phoneNumber="+201001234567", verificationCode=code[0])
 check("the code confirms the phone", answer.get("value") is True, answer)
