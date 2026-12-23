@@ -1,0 +1,19 @@
+{
+    "WhatsAppReports": {
+        "PluginDescription": "Rapports planifiés et alertes personnalisées sur WhatsApp, depuis le numéro de votre entreprise, par l'API officielle WhatsApp Business.",
+        "About": "Les messages mobiles de Matomo arrivent sur WhatsApp depuis le numéro de votre entreprise, par ArabyBot et l'API officielle WhatsApp Business. Aucun téléphone ne doit rester connecté.",
+        "StepKey": "Reliez votre numéro WhatsApp Business à ArabyBot et créez une clé d'envoi dans les outils pour développeurs. %1$sComment faire%2$s",
+        "StepTemplate": "Dans ArabyBot, créez un modèle utilitaire nommé %1$s avec deux variables : %2$s est le titre du rapport et %3$s son texte. Attendez l'approbation de Meta.",
+        "StepPhone": "Enregistrez la clé ici, puis ajoutez votre numéro de téléphone ci-dessous. Le code de confirmation arrive sur WhatsApp.",
+        "WhatIsSent": "ArabyBot reçoit le numéro de téléphone, le titre et le texte de chaque message, et rien d'autre de Matomo.",
+        "Key": "Clé d'envoi ArabyBot",
+        "Template": "Nom du modèle (matomo_report si vide)",
+        "TemplateLanguage": "Langue du modèle (en si vide)",
+        "From": "Votre numéro WhatsApp, seulement si le compte en a plusieurs",
+        "NoKey": "Saisissez la clé d'envoi ArabyBot.",
+        "NotReached": "ArabyBot est injoignable. Vérifiez que ce serveur peut ouvrir https://app.arabybot.com.",
+        "TemplateMissing": "La clé fonctionne, mais ce numéro n'a aucun modèle nommé %1$s dans la langue %2$s.",
+        "TemplateNotApproved": "La clé fonctionne, mais Meta n'a pas encore approuvé le modèle %1$s (%2$s).",
+        "Ready": "Connecté. Les messages utilisent le modèle %1$s (%2$s)."
+    }
+}

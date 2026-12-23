@@ -1,0 +1,31 @@
+{
+    "name": "WhatsAppReports",
+    "description": "Scheduled reports and Custom Alerts on WhatsApp, from your company's own number, through the official WhatsApp Business API.",
+    "version": "1.0.0",
+    "theme": false,
+    "require": {
+        "matomo": ">=5.0.0-b1,<7.0.0-b1",
+        "php": ">=7.4.0"
+    },
+    "authors": [
+        {
+            "name": "ArabyBot",
+            "email": "support@arabybot.com",
+            "homepage": "https://arabybot.com/?lang=en"
+        }
+    ],
+    "support": {
+        "email": "support@arabybot.com",
+        "issues": "https://github.com/arabybot/matomo-whatsapp/issues",
+        "source": "https://github.com/arabybot/matomo-whatsapp",
+        "docs": "https://arabybot.com/integrations/matomo?lang=en"
+    },
+    "homepage": "https://arabybot.com/integrations/matomo?lang=en",
+    "license": "GPL-3.0+",
+    "keywords": ["whatsapp", "whatsapp-business", "reports", "alerts", "notifications", "mobile-messaging", "sms"],
+    "category": "integration",
+    "wordpress-compatible": false,
+    "archive": {
+        "exclude": ["/.github", "/tests"]
+    }
+}
