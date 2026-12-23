@@ -48,7 +48,7 @@ class ArabyBot extends SMSProvider
             Piwik::translate('WhatsAppReports_StepPhone'),
         ];
 
-        return '<p>' . Piwik::translate('WhatsAppReports_About') . '</p><ol><li>' . implode('</li><li>', $steps) . '</li></ol><p>'
+        return '<p dir="auto">' . Piwik::translate('WhatsAppReports_About') . '</p><ol dir="auto"><li>' . implode('</li><li>', $steps) . '</li></ol><p dir="auto">'
             . Piwik::translate('WhatsAppReports_WhatIsSent') . '</p>';
     }
 

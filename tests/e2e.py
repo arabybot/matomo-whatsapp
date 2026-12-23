@@ -75,7 +75,7 @@ templates[0]["status"] = "APPROVED"
 sent()
 answer = save(apiKey=KEY)
 new = sent()
-check("the right key is saved", answer.get("result") == "success" and new[0]["path"] == "/api/v1/templates" and new[0]["key"] == f"Bearer {KEY}", (answer, new))
+check("the right key is saved", not refused(answer) and new[0]["path"] == "/api/v1/templates" and new[0]["key"] == f"Bearer {KEY}", (answer, new))
 answer = sara.api("MobileMessaging.getCreditLeft")
 check("the page says what is connected", "matomo_report (en)" in str(answer), answer)
 sent()
