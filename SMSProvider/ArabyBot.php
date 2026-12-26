@@ -188,10 +188,9 @@ class ArabyBot extends SMSProvider
 
     private function reason(array $answer)
     {
-        $error = $answer['body']['error'] ?? '';
-        $text = is_array($error) ? ($error['message'] ?? $error['code'] ?? '') : $error;
+        $text = $answer['body']['message_en'] ?? $answer['body']['message'] ?? $answer['body']['error_code'] ?? '';
 
-        return trim('ArabyBot: HTTP ' . $answer['status'] . '. ' . $this->line((string) $text, 300));
+        return trim('ArabyBot: HTTP ' . $answer['status'] . '. ' . $this->line(is_scalar($text) ? (string) $text : '', 300));
     }
 
     /**

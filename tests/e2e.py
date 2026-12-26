@@ -22,7 +22,7 @@ class ArabyBot(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         self.take({})
         self.answer(200, {"success": True, "templates": templates}) if self.headers["Authorization"] == f"Bearer {KEY}" \
-            else self.answer(401, {"success": False, "error": {"code": "INVALID_KEY", "message": "The key is wrong."}})
+            else self.answer(401, {"success": False, "error_code": "INVALID_KEY", "message": "المفتاح غير صحيح.", "message_en": "The key is wrong."})
 
     def do_POST(self):
         self.take(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
@@ -116,7 +116,7 @@ new = sent()
 check("the next report has a reference of its own", len(new) == 1 and new[0]["reference"] != first and len(first) <= 100, (first, new))
 
 # When the API does not take it
-answers[:] = [(503, {"error": {"code": "TRY_AGAIN", "message": "Busy"}}), (200, {"status": "accepted"})]
+answers[:] = [(503, {"success": False, "error_code": "TRY_AGAIN", "message": "مشغول", "message_en": "Busy"}), (200, {"status": "accepted"})]
 answer = send()
 new = sent()
 check("a busy answer is tried again as the same message", len(new) == 2 and new[0] == new[1], (answer, new))
@@ -124,7 +124,7 @@ answers[:] = [(202, {"status": "uncertain"})]
 answer = send()
 new = sent()
 check("an uncertain message is not sent twice", len(new) == 1, (answer, new))
-answers[:] = [(409, {"error": {"code": "OPTED_OUT", "message": "The customer turned these messages off"}})]
+answers[:] = [(409, {"success": False, "error_code": "OPTED_OUT", "message": "أوقف العميل هذه الرسائل", "message_en": "The customer turned these messages off"})]
 answer = send()
 new = sent()
 check("a refusal is not repeated, and its reason is shown", len(new) == 1 and "409. The customer turned these messages off" in str(answer), (answer, new))
